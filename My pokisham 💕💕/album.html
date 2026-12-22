@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Memories 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at top, #61347d 0%, transparent 55%),
+        linear-gradient(135deg, #160b2d, #29123d, #12091f);
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 15px;
+}
+
+header h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    color: #f5d8ff;
+    text-shadow: 0 0 20px #e6a5ff;
+}
+
+header p {
+    margin-top: 12px;
+    color: #dfc4ed;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.back {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    color: #f1d9ff;
+    text-decoration: none;
+    border: 1px solid #cda5e866;
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 13px;
+}
+
+.back:hover {
+    background: #ffffff20;
+}
+
+/* ALBUM COVER */
+
+.album-stage {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1400px;
+    padding: 35px 15px;
+}
+
+.album {
+    width: min(340px, 85vw);
+    height: 440px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.8s cubic-bezier(.68,-0.1,.25,1.1);
+    cursor: pointer;
+}
+
+.album.open .cover {
+    transform: rotateY(-155deg);
+}
+
+.cover-front,
+.cover-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px 18px 18px 8px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.cover-front {
+    background: radial-gradient(circle at 50% 40%, #75439a, #32164e 75%);
+    border: 3px solid #c99ce8;
+    box-shadow: 15px 20px 50px #0009, inset 0 0 30px #e8b8ff22;
+}
+
+.cover-front::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid #f1d0ff88;
+    border-radius: 5px 13px 13px 5px;
+}
+
+.cover-front h2 {
+    font-size: 36px;
+    line-height: 1.4;
+    color: #f8ddff;
+    text-shadow: 0 0 20px #e3a8ff;
+}
+
+.cover-front .flower {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.cover-front .small {
+    margin-top: 25px;
+    color: #e9c8f6;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.cover-back {
+    transform: rotateY(180deg);
+    background: #d9b5e8;
+    border: 4px solid #f1d8ff;
+}
+
+.cover-back::after {
+    content: "💜";
+    font-size: 80px;
+    opacity: 0.5;
+}
+
+.cover-hint {
+    position: absolute;
+    bottom: -55px;
+    width: 100%;
+    text-align: center;
+    color: #edceff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.4; }
+}
+
+/* MEMORY GALLERY */
+
+.memories {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+    display: none;
+}
+
+.memories.visible {
+    display: block;
+    animation: reveal 1.3s ease forwards;
+    pointer-events: auto;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.memories h2 {
+    text-align: center;
+    font-size: clamp(25px, 5vw, 38px);
+    color: #f5d8ff;
+    margin-bottom: 12px;
+}
+
+.memories .subtitle {
+    text-align: center;
+    color: #d9bde8;
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.photo-card {
+    padding: 12px 12px 22px;
+    background: #fff5ff;
+    color: #462353;
+    box-shadow: 0 10px 35px #0005;
+    cursor: pointer;
+    transition: transform 0.5s, box-shadow 0.5s;
+    transform: rotate(var(--rotation));
+    border-radius: 3px;
+    animation: photoReveal 0.8s ease both;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotate(0deg) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rotation)) scale(1);
+    }
+}
+
+.photo-card:hover {
+    transform: rotate(0deg) translateY(-12px) scale(1.04);
+    box-shadow: 0 20px 40px #0008;
+    z-index: 2;
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    background: #e4c9ee;
+}
+
+.caption {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 15px 5px 0;
+    font-style: italic;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 15px 50px;
+    color: #e4c2f3;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* PHOTO VIEWER */
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 55px 20px 30px;
+    background: radial-gradient(circle, #57316b, #10091b 85%);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.viewer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.viewer img {
+    max-width: min(85vw, 650px);
+    max-height: 70vh;
+    object-fit: contain;
+    border: 5px solid #f4d9ff;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #e1a2ff99, 0 0 90px #d48aff55;
+    transform: scale(0.65) rotate(-5deg);
+    transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+}
+
+.viewer.active img {
+    transform: scale(1) rotate(0);
+}
+
+.viewer-caption {
+    margin-top: 25px;
+    max-width: 650px;
+    text-align: center;
+    color: #f4d9ff;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card {
+        padding: 7px 7px 15px;
+    }
+
+    .caption {
+        font-size: 11px;
+    }
+
+    .album {
+        height: 390px;
+    }
+
+    .cover-front h2 {
+        font-size: 30px;
+    }
+
+    .back {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: inline-block;
+        margin: 15px 0 0 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">← Back to Birthday</a>
+
+<header>
+    <h1>Our Little World 💜</h1>
+    <p>EVERY PICTURE HAS A STORY</p>
+</header>
+
+<!-- ALBUM COVER -->
+
+<section class="album-stage" id="albumStage">
+
+    <div class="album" id="album">
+
+        <div class="cover" id="cover"
+             onclick="openAlbum()"
+             role="button"
+             tabindex="0"
+             aria-label="Open memory album">
+
+            <div class="cover-front">
+                <div class="flower">🌸</div>
+                <h2>Our Little<br>Memories</h2>
+                <div class="small">A COLLECTION OF LOVE</div>
+                <p style="margin-top:35px;color:#f4d8ff;">
+                    For My Pokisham 💜
+                </p>
+            </div>
+
+            <div class="cover-back"></div>
+
+        </div>
+
+        <div style="
+            position:absolute;
+            inset:0;
+            background:linear-gradient(90deg,#d8b7e5,#f5e5ff);
+            border-radius:8px 18px 18px 8px;
+            box-shadow:15px 20px 50px #0008;
+        "></div>
+
+        <div class="cover-hint" id="coverHint">
+            ✨ Tap the album to open your memories ✨
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 23 PHOTO GALLERY -->
+
+<section class="memories" id="memories">
+
+    <h2>Little Moments, Forever Memories 💜</h2>
+
+    <p class="subtitle">
+        23 Pictures. Countless Feelings. One Special Person.
+    </p>
+    <h4>
+        EVERY picture tells a story, and every story is a memory we share. Each photo in this album captures a moment that has made Your smile brighter, our bond stronger, and our hearts fuller. from laughter to quite moments, these memories are a memorable of the Love 💜. All The 23 pictures make your age 💜
+    </h4>
+
+    <div class="photo-grid" id="photoGrid"></div>
+
+</section>
+
+<div class="footer" id="footer" style="display:none;">
+    No matter how many pages life turns,<br>
+    you will always be my favourite chapter. 💜
+    <br><br>
+    Happy Birthday, Vino! ❤️
+</div>
+
+<!-- CINEMATIC PHOTO VIEWER -->
+
+<div class="viewer" id="viewer" onclick="closePhoto()">
+
+    <button class="close" onclick="closePhoto()"
+            aria-label="Close photo">×</button>
+
+    <img id="viewerImage" src="" alt="Memory photograph">
+
+    <p class="viewer-caption" id="viewerCaption"></p>
+
+</div>
+
+<script>
+
+/* 23 PHOTOS AND INDIVIDUAL CAPTIONS */
+
+const photoMemories = [
+
+{
+    caption: "Some moments become memories, some people become everything. 💜"
+},
+{
+    caption: "Your smile is my favourite kind of happiness. ❤️"
+},
+{
+    caption: "No matter how ordinary the day, you make it special. ✨"
+},
+{
+    caption: "A thousand memories, but every one feels special with you. 💜"
+},
+{
+    caption: "In this little world, you will always have a special place. 🦋"
+},
+{
+    caption: "Some bonds don't need perfect words, just perfect understanding. ❤️"
+},
+{
+    caption: "If I could save one feeling forever, it would be this happiness. 💫"
+},
+{
+    caption: "You are not just a memory, you are a beautiful part of my life. 💜"
+},
+{
+    caption: "Every picture tells a story, and you make mine beautiful. 🌸"
+},
+{
+    caption: "Life feels a little brighter with you around. ☀️"
+},
+{
+    caption: "A beautiful soul deserves all the happiness in the world. ❤️"
+},
+{
+    caption: "Some people are gifts that life gives us unexpectedly. 🎁"
+},
+{
+    caption: "Your presence makes even the simplest moments unforgettable. 💜"
+},
+{
+    caption: "Not every special moment needs a reason to be remembered. ✨"
+},
+{
+    caption: "My favourite memories always have a little bit of you. 🦋"
+},
+{
+    caption: "A heart full of care and a smile full of magic. 🌷"
+},
+{
+    caption: "Distance, time and situations cannot change a beautiful bond. ❤️"
+},
+{
+    caption: "The world is lucky to have a person like you. 💫"
+},
+{
+    caption: "Some chapters are too beautiful to ever close. 💜"
+},
+{
+    caption: "Your happiness will always be worth celebrating. 🎀"
+},
+{
+    caption: "A little collection of moments that mean so much. 🌸"
+},
+{
+    caption: "Forever grateful for the memories we have created. ❤️"
+},
+{
+    caption: "If life is a book, you will always be my favourite chapter. 💜"
+}
+
+];
+
+
+
+/* GENERATE ALL 23 PHOTOS */
+
+const photoGrid = document.getElementById("photoGrid");
+
+const rotations = [-3, 2, -2, 3, 2, -3, 3, -2];
+
+photoMemories.forEach((memory, index) => {
+
+    const number = index + 1;
+
+    const imagePath = `images/Vino pic ${number}.jpg`;
+
+    const card = document.createElement("div");
+
+    card.className = "photo-card";
+
+    card.style.setProperty(
+        "--rotation",
+        rotations[index % rotations.length] + "deg"
+    );
+
+    card.style.animationDelay = (index * 0.06) + "s";
+
+    card.innerHTML = `
+        <img
+            src="${imagePath}"
+            alt="Vino memory ${number}"
+            loading="lazy"
+        >
+
+        <p class="caption">${memory.caption}</p>
+    `;
+
+    card.addEventListener("click", () => {
+        openPhoto(imagePath, memory.caption);
+    });
+
+    photoGrid.appendChild(card);
+
+});
+
+
+/* ALBUM OPENING ANIMATION */
+
+const album = document.getElementById("album");
+const memories = document.getElementById("memories");
+const coverHint = document.getElementById("coverHint");
+const albumStage = document.getElementById("albumStage");
+const footer = document.getElementById("footer");
+
+let albumOpened = false;
+
+function openAlbum() {
+
+    if (albumOpened) return;
+
+    albumOpened = true;
+
+    album.classList.add("open");
+
+    coverHint.style.display = "none";
+
+    setTimeout(() => {
+
+        albumStage.style.display = "none";
+
+        memories.classList.add("visible");
+
+        footer.style.display = "block";
+
+    }, 1700);
+
+}
+
+document.getElementById("cover").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            openAlbum();
+
+        }
+
+    }
+);
+
+
+/* CINEMATIC PHOTO VIEWER */
+
+function openPhoto(src, caption) {
+
+    const viewer = document.getElementById("viewer");
+
+    document.getElementById("viewerImage").src = src;
+
+    document.getElementById("viewerCaption").textContent = caption;
+
+    viewer.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closePhoto() {
+
+    document.getElementById("viewer").classList.remove("active");
+
+    document.body.style.overflow = "auto";
+
+}
+
+document.getElementById("viewerImage").addEventListener(
+    "click",
+    function(event) {
+        event.stopPropagation();
+    }
+);
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

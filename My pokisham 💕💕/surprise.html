@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Surprise for Vino 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #160b2d, #442064, #211039);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    animation: appear 1.5s ease;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #f1d9ff;
+    text-decoration: none;
+    border: 1px solid #cda5e866;
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 13px;
+}
+
+h1 {
+    margin-top: 65px;
+    font-size: clamp(32px, 7vw, 55px);
+    color: #f7d9ff;
+    text-shadow: 0 0 25px #e7aaff;
+}
+
+.subtitle {
+    margin: 20px auto 35px;
+    color: #ead3f5;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.big-heart {
+    font-size: 75px;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.message-card {
+    background: linear-gradient(135deg, #ffffff18, #ffffff08);
+    border: 1px solid #e8baff55;
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin: 30px auto;
+    box-shadow: 0 10px 40px #0005;
+    line-height: 2;
+    color: #f7eaff;
+    font-size: 17px;
+}
+
+.photo-title {
+    margin: 45px 0 25px;
+    color: #f5d8ff;
+    font-size: 28px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px auto;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border: 5px solid #fff0ff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #0005;
+    transition: 0.4s;
+}
+
+.photo-grid img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.surprise-btn {
+    margin: 35px 0;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f3c9ff, #c78be8);
+    color: #35144c;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 0 25px #d78cff80;
+    transition: 0.4s;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px #e5a6ff;
+}
+
+.final-message {
+    display: none;
+    background: #fff4ff;
+    color: #51265f;
+    border-radius: 20px;
+    padding: 35px 25px;
+    margin: 25px auto;
+    line-height: 2;
+    font-size: 18px;
+    box-shadow: 0 10px 40px #0005;
+}
+
+.final-message.show {
+    display: block;
+    animation: appear 1.2s ease;
+}
+
+.footer {
+    margin: 45px 0 20px;
+    color: #e9c9f5;
+    line-height: 1.9;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 8s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .photo-grid img {
+        height: 170px;
+    }
+
+    .message-card {
+        padding: 25px 18px;
+        font-size: 15px;
+    }
+
+    .back-btn {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: inline-block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="cake.html" class="back-btn">← Back to Cake</a>
+
+<div class="container">
+
+    <h1>One Last Surprise! 💜</h1>
+
+    <p class="subtitle">
+        This little world was made just for you.<br>
+        And this is the last page of your birthday journey. ✨
+    </p>
+
+    <div class="big-heart">💜</div>
+
+    <div class="message-card">
+        Some people enter our lives unexpectedly
+        and slowly become a part of our hearts.
+
+        <br><br>
+
+        You are one such person, Vino.
+
+        <br><br>
+
+        I may not always express everything perfectly,
+        but I hope you know how much you mean to me.
+
+        <br><br>
+
+        No matter what life brings,
+        I genuinely wish to see you happy,
+        healthy and successful.
+    </div>
+
+    <h2 class="photo-title">A Few More Beautiful Memories 🌸</h2>
+
+    <div class="photo-grid">
+
+        <img src="images/Vino pic 1.jpg" alt="Memory 1">
+        <img src="images/Vino pic 5.jpg" alt="Memory 2">
+        <img src="images/Vino pic 9.jpg" alt="Memory 3">
+        <img src="images/Vino pic 13.jpg" alt="Memory 4">
+        <img src="images/Vino pic 17.jpg" alt="Memory 5">
+        <img src="images/Vino pic 23.jpg" alt="Memory 6">
+
+    </div>
+
+    <button class="surprise-btn" onclick="showMessage()">
+        One Last Thing... 💌
+    </button>
+
+    <div class="final-message" id="finalMessage">
+
+        <h2>Happy Birthday, My Pokisham! 💜</h2>
+
+        <br>
+
+        23 pictures for your 23 beautiful years.
+
+        <br><br>
+
+        But no number can measure how special you are.
+
+        <br><br>
+
+        Keep smiling. Keep dreaming.
+        Keep moving towards your PhD goal.
+
+        <br><br>
+
+        I hope every new chapter of your life
+        brings you more happiness than the previous one.
+
+        <br><br>
+
+        Thank you for being you.
+
+        <br><br>
+
+        <strong>Always stay happy, Vino. 🫂💜</strong>
+
+        <br><br>
+
+        With lots of love,<br>
+        Madhan ❤️
+
+    </div>
+
+    <div class="footer">
+        Made with love, just for you. 💜
+        <br>
+        Happy Birthday, My Pokisham! 🎂
+    </div>
+
+</div>
+
+<script>
+
+function showMessage() {
+
+    const message = document.getElementById("finalMessage");
+
+    message.classList.add("show");
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    createCelebration();
+}
+
+function createCelebration() {
+
+    const emojis = ["💜", "❤️", "✨", "🌸", "🦋"];
+
+    for (let i = 0; i < 35; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+}
+
+</script>
+
+</body>
+</html>

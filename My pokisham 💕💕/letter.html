@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for My Pokisham 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #180d2b, #382052, #211331);
+    font-family: Georgia, serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e8b9ff;
+    opacity: 0.5;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+}
+
+.back {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    color: #f1d9ff;
+    text-decoration: none;
+    border: 1px solid #cda5e866;
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 13px;
+}
+
+.back:hover {
+    background: #ffffff20;
+}
+
+
+@keyframes float {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.heading {
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #e7c5ff;
+    margin-bottom: 35px;
+}
+
+.envelope-area {
+    cursor: pointer;
+    margin: 30px auto;
+    width: 260px;
+    height: 175px;
+    position: relative;
+    perspective: 1000px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #d8b8ec;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c49bdc;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+.envelope::after {
+    content: "💜";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open::after {
+    opacity: 0;
+}
+
+.envelope-label {
+    margin-top: 20px;
+    color: #e8cafa;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+.letter {
+    display: none;
+    background: #fff9f0;
+    color: #493451;
+    text-align: left;
+    padding: 35px 30px;
+    border-radius: 8px;
+    margin-top: 35px;
+    box-shadow: 0 20px 70px #0007;
+    line-height: 1.9;
+    animation: reveal 1.5s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    text-align: center;
+    color: #86549c;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.letter p {
+    margin-bottom: 17px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    color: #86549c;
+    font-style: italic;
+    font-size: 19px;
+}
+
+.continue {
+    display: none;
+    margin: 30px auto 0;
+    padding: 14px 30px;
+    border: 1px solid #e4c0ff;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.continue:hover {
+    background: #e4c0ff;
+    color: #281438;
+}
+
+@media(max-width: 480px) {
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+
+    .heading {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+    <a href="index.html" class="back">← Back to Birthday</a>
+<div class="container">
+
+    <div class="heading">A LITTLE SOMETHING FROM MY HEART</div>
+
+    <div class="envelope-area" onclick="openLetter()">
+        <div class="envelope" id="envelope"></div>
+    </div>
+
+    <div class="envelope-label" id="hint">
+        A special letter for my Pokisham... 💌
+        <br><br>
+        Tap the envelope to open
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Happy Birthday, My Pokisham 💜</h2>
+
+        <p>
+            Happy Birthday my Pokisham 💜.
+            Epavum happy-ya and healthy-ah pathukoo.
+        </p>
+
+        <p>
+            Unnoda goal, andha PhD, kandippa nee panuva.
+            Enaku nambikkai irukku.
+            Nee andha goal-kaga get forward step.
+        </p>
+
+        <p>
+            Enoda life-la kedacha person nee.
+            Unkitta already sonnadhu dhaan...
+            Enga amma apram andha place-la unna paakuren.
+        </p>
+
+        <p>
+            Sorry for all the things I have done to you.
+            Unna azha vechiruken, kashtapaduthi iruken.
+            For all those things, I'm really sorry.
+        </p>
+
+        <p>
+            So, nee life-la neraya struggles face panni irukka.
+            So past is past, vidu.
+            I took some time.
+        </p>
+
+        <p>
+            But not your present and future.
+            All those are in your hands.
+        </p>
+
+        <p>
+            Therla, enaku innum sollanum thonudhu...
+            But irukattum.
+        </p>
+
+        <p>
+            Thank you for coming into my life. 🫂💜
+        </p>
+
+        <div class="signature">
+            With lots of love 💜
+        </div>
+
+    </div>
+
+    <button class="continue" id="continueBtn"
+        onclick="window.location.href='cake.html'">
+        One More Surprise Awaits You →
+    </button>
+
+</div>
+
+
+<script>
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+    const button = document.getElementById("continueBtn");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+    hint.style.display = "none";
+
+    setTimeout(() => {
+        letter.style.display = "block";
+        button.style.display = "block";
+    }, 900);
+}
+
+// Floating hearts
+for (let i = 0; i < 18; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heart.style.fontSize = (12 + Math.random() * 18) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>

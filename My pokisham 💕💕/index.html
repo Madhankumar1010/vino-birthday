@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Vino 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #160b2d, #442064, #211039);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BIRTHDAY COUNTDOWN LOCK */
+
+#birthdayLock {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at top, #603477, #160b2d 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.lock-content {
+    max-width: 550px;
+    width: 100%;
+    animation: appear 1.5s ease;
+}
+
+.lock-icon {
+    font-size: 70px;
+    margin-bottom: 25px;
+    animation: heartbeat 1.8s infinite;
+}
+
+.lock-content h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    color: #f7d9ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px #e7aaff;
+}
+
+.lock-message {
+    color: #ead3f5;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: #ffffff18;
+    border: 1px solid #e8baff66;
+    border-radius: 15px;
+    padding: 18px 15px;
+    min-width: 80px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: #f7d9ff;
+}
+
+.time-box small {
+    color: #e8c9f5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.lock-footer {
+    color: #e8c9f5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.12); }
+}
+
+/* BIRTHDAY PAGE */
+
+.container {
+    text-align: center;
+    padding: 30px 20px;
+    animation: appear 1.5s ease;
+    z-index: 2;
+    display: none;
+    width: 100%;
+}
+
+.container.unlocked {
+    display: block;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 70px);
+    color: #f7d9ff;
+    margin-bottom: 18px;
+    text-shadow: 0 0 25px #e7aaff;
+}
+
+.date {
+    color: #e8c9f5;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.message {
+    font-size: clamp(16px, 3vw, 21px);
+    line-height: 1.8;
+    color: #f5e9ff;
+    max-width: 550px;
+    margin: 0 auto 35px;
+}
+
+.album-btn,
+.letter-btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f3c9ff, #c78be8);
+    color: #35144c;
+    text-decoration: none;
+    font-size: 17px;
+    box-shadow: 0 0 25px #d78cff80;
+    transition: 0.4s;
+}
+
+.letter-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 16px;
+}
+
+.album-btn:hover,
+.letter-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px #e5a6ff;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #eabaff;
+    opacity: 0.6;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 480px) {
+    .time-box {
+        min-width: 65px;
+        padding: 14px 10px;
+    }
+
+    .time-box span {
+        font-size: 24px;
+    }
+
+    .lock-message {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN LOCK SCREEN -->
+
+<div id="birthdayLock">
+
+    <div class="lock-content">
+
+        <div class="lock-icon">🔐💜</div>
+
+        <h1>Hey, Vino! 💜</h1>
+
+        <p class="lock-message">
+            A little world has been created just for you.
+            <br>
+            Filled with memories, smiles and lots of love.
+            <br><br>
+            But your surprise is waiting for the right moment.
+            <br>
+            Come back on December 30! ✨
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="lock-footer">
+            Your birthday surprise is waiting... 💌
+            <br><br>
+            Made with love, Madhan ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ORIGINAL BIRTHDAY PAGE -->
+
+<div class="container" id="birthdayPage">
+
+    <h1>Hey, Vino! 💜</h1>
+
+    <div class="date">30.12.2026</div>
+
+    <p class="message">
+        Some people make life beautiful just by being in it.
+        You are one of those rare people.
+        <br><br>
+        Today, I made a little world filled with memories,
+        smiles and everything that makes you special.
+    </p>
+
+    <a href="album.html" class="album-btn">
+        Open Your Memory Album ✨
+    </a>
+
+    <p style="margin-top:35px;color:#e9c9f5;line-height:1.8;">
+        Happy Birthday, My Pokisham! 💜<br>
+        With love, Madhan ❤️
+    </p>
+
+    <a href="letter.html" class="letter-btn">
+        A letter for you ✨
+    </a>
+
+</div>
+
+
+<script>
+
+/* BIRTHDAY UNLOCK DATE - INDIA TIME */
+
+const birthdayDate =
+    new Date("2026-12-30T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    const difference = birthdayDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("birthdayLock").style.display = "none";
+
+        document.getElementById("birthdayPage").classList.add("unlocked");
+
+        document.body.style.overflow = "auto";
+
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = Math.random() > 0.5 ? "💜" : "✨";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 450);
+
+</script>
+
+</body>
+</html>
